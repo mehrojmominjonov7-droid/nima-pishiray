@@ -185,7 +185,7 @@ function Index() {
   const pills = ["Hammasi", "15-20 daqiqada", "Oson", "Nonushta", "Tushlik", "Kechki ovqat"];
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#1F2937] pb-28">
+    <div translate="no" className="notranslate min-h-screen bg-[#FAF7F2] text-[#1F2937] pb-28">
       <header className="sticky top-0 z-20 border-b border-[#1F2937]/10 bg-[#FAF7F2]/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           <h1 className="text-xl font-extrabold tracking-tight">
@@ -229,8 +229,7 @@ function Index() {
                                 : "border-[#1F2937]/15 bg-white text-[#1F2937] hover:border-[#2D6A4F]"
                             }`}
                           >
-                            {on ? "✓ " : ""}
-                            {item}
+                            <span>{on ? "✓ " : ""}{item}</span>
                           </button>
                         );
                       })}
@@ -517,7 +516,7 @@ function Index() {
                     </span>
                     <p className="text-base leading-relaxed">{s.text}</p>
                   </div>
-                  {s.min && <Timer minutes={s.min} />}
+                  {s.min ? <Timer key={`${openRecipe.id}-${idx}`} minutes={s.min} /> : null}
                 </li>
               ))}
             </ol>
